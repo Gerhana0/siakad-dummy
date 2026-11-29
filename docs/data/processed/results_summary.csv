@@ -1,0 +1,15 @@
+set,hipotesis,hasil,bukti
+main15,Eksploratori,-,DT within-person R² -0.20; R² tertinggi 0.01 (Linear Regression)
+main15,H1,Tidak didukung,"DT MAE 1.51, R² -0.22; patokan terbaik MAE 1.43"
+main15,H2 Pilih jadwal,Tidak bisa disimpulkan,"3 teratas: total_ms, dwell_hover_ms, mouse_trace_len; R² uji -0.36"
+main15,H2 Pilih matkul,Tidak bisa disimpulkan,"3 teratas: options_display_ms, total_ms, mouse_trace_len; R² uji -0.34"
+main15,H3,Didukung,"selisih SEQ -0.91, p 0.010, p Holm 0.021, r -0.73"
+main15,H4,Tidak didukung,SEQ +0.10 (p 0.98); Dwell+Hover -3981 ms; Selections -0.60
+main15,H5,Didukung,"Gabungan dua ronde: ρ 0.53 [0.10, 0.81]; Ronde 1: ρ 0.35 [-0.32, 0.76]; Ronde 2: ρ 0.61 [0.07, 0.97]; Rata-rata per peserta: ρ 0.64 [0.18, 0.88]"
+main15,H6,Tidak bermakna,"MAE: DT 1.51, LR 1.47, RF 1.49; R² semua model <= 0: True"
+complete29,Eksploratori,-,DT within-person R² -0.08; R² tertinggi 0.00 (Linear Regression)
+complete29,H1,Tidak didukung,"DT MAE 1.75, R² -0.20; patokan terbaik MAE 1.51"
+complete29,H3,Tidak didukung,"selisih SEQ -0.45, p 0.029, p Holm 0.059, r -0.50"
+complete29,H4,Tidak didukung,SEQ +0.18 (p 0.49); Dwell+Hover -2419 ms; Selections -0.48
+complete29,H5,Didukung,"Gabungan dua ronde: ρ 0.58 [0.32, 0.76]; Ronde 1: ρ 0.47 [0.09, 0.72]; Ronde 2: ρ 0.65 [0.34, 0.86]; Rata-rata per peserta: ρ 0.70 [0.41, 0.85]"
+complete29,H6,Tidak bermakna,"MAE: DT 1.75, LR 1.74, RF 1.74; R² semua model <= 0: True"
