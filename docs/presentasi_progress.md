@@ -86,7 +86,7 @@ Tiap matkul melewati dua widget: **pilih matkul** dan **pilih jadwal**. SEQ dita
 
 | Pilihan | Alasan |
 |---|---|
-| Decision Tree, kedalaman maks. 5, min. 10 sampel per daun | Nilai optimal dan pencegah overfitting di Gardey dkk. (2022) |
+| Decision Tree, kedalaman maks. 5, min. 10 sampel per daun | Nilai optimal dan pencegah overfitting di Gardey dkk. (2022, hlm. 9) |
 | MAE dan R² | Metrik yang sama dengan acuan |
 | Pembagian data per peserta (GroupKFold) | Model diuji pada orang baru (Saeb dkk., 2017) |
 | Pembanding: Linear Regression, Random Forest, SVR | Sesuai rancangan proposal |
@@ -160,14 +160,33 @@ Estimasinya melewati target ρ ≥ 0,5, kecuali ronde 1, tetapi intervalnya leba
 
 ---
 
+## Disesuaikan dengan Gardey dkk.: hasil tetap sama
+
+Satu model per widget, fitur sesuai jurnal, dan validasi acak seperti jurnal (Decision Tree, 15 peserta, 14 setelah pembersihan):
+
+| Widget | Validasi | MAE | Tebak sederhana | R² |
+|---|---|---|---|---|
+| Pilih matkul | Acak | 1,26 | 0,95 | -0,25 |
+| Pilih matkul | Per peserta | 1,36 | 0,95 | -0,42 |
+| Pilih jadwal | Acak | 1,68 | 1,55 | -0,20 |
+| Pilih jadwal | Per peserta | 1,76 | 1,57 | -0,31 |
+
+Pola yang mirip jurnal: **Dwell+Hover** teratas di pilih jadwal, **Options Display Time** teratas di pilih matkul, Misclicks 0. Hanya deskriptif karena R² negatif.
+
+<!-- Analisis tambahan, dibuat setelah hasil utama diketahui. Under-sampling juga dicoba dan tidak membantu Decision Tree. MAE di sini pada effort = 8 - SEQ. -->
+
+---
+
 ## Mengapa berbeda dari Gardey dkk. (2022)?
 
 | | Gardey dkk. | Kami |
 |---|---|---|
 | Penilai | 4 pakar UX dari rekaman | Pengguna sendiri (SEQ) |
 | Data | 52 orang, 2.278 interaksi | 15 orang, 405 interaksi |
-| Validasi | Validasi silang berulang | Validasi silang **per peserta** |
+| Metrik | Lengkap per widget | Beberapa tidak terekam (misalnya Typing Pace SD) |
 | R² | 0,57 – 0,82 | -0,22 |
+
+Cara validasi **bukan** penyebabnya: validasi acak pun memberi R² negatif.
 
 **Dugaan kami (belum diuji):** yang tampak dari luar tidak sama dengan rasa sulit yang dialami pengguna.
 

@@ -19,7 +19,7 @@ Status: **[isi]** = isi dibaca dari PDF/halaman artikel · **[abstrak]** = hanya
 
 Kutipan langsung Gardey dkk.: "a predefined max depth and minimum samples per leaf was used so as to avoid the
 over-fitting. ... we found an optimal performance with a minimum of 10 samples per leaf and a max depth of 5."
-Cocokkan nomor halaman dengan versi terbitan sebelum mengutip (yang dibaca adalah preprint).
+Dicek pada versi terbitan (`docs/referensi-HCI.pdf`): parameter di hlm. 9, definisi metrik di hlm. 6, peserta di hlm. 7, Tabel 6 di hlm. 11.
 
 **Tanpa sumber, jangan diberi sitasi:** RF 200 pohon dan `min_samples_leaf=5`, SVR bawaan scikit-learn, 5 lipatan ×
 5 ulangan, transformasi log1p. Ini pilihan kami.
@@ -50,13 +50,15 @@ tervalidasi yang sebaiknya dipakai, **bukan** sebagai versi yang kami pakai.
 | Label | 4 pakar UX menonton rekaman, skala 1–4, lalu disepakati | Pengguna sendiri, SEQ 1–7 |
 | Data | 52 orang, 2.278 interaksi terpakai, 6 widget | 15 orang (405) / 29 orang (798), 2 widget |
 | Model | Satu per widget | Satu gabungan (per widget untuk Gini) |
-| Validasi | Validasi silang berulang; bagian 6.2 tidak menyebut pemisahan per peserta | GroupKFold per peserta |
+| Validasi | Validasi silang berulang; bagian 6.2 tidak menyebut pemisahan per peserta | GroupKFold per peserta (versi acak juga dicoba di bagian 5) |
 | Data timpang | Random under-sampling untuk text input, link, select | Tidak |
 | Hasil | MAE 0,16–0,27; R² 0,57–0,82 | MAE 1,51; R² -0,22 |
 
 Dugaan (belum diuji): label pakar dibuat dari perilaku yang terlihat di rekaman, sehingga lebih dekat dengan
 micro-measures daripada rasa sulit yang dilaporkan pengguna. Gardey dkk. sendiri menyebut subjektivitas penilai dan
 sedikitnya sampel berusaha tinggi (3–4) sebagai keterbatasan.
+
+Perbedaan validasi **bukan** penjelasannya: replikasi dengan validasi acak juga memberi R² negatif (bagian 5).
 
 ## 4. Daftar pustaka
 
@@ -76,6 +78,41 @@ sedikitnya sampel berusaha tinggi (3–4) sebagai keterbatasan.
 - Smola, A. J., & Schölkopf, B. (2004). A tutorial on support vector regression. *Statistics and Computing, 14*(3), 199–222. https://doi.org/10.1023/B:STCO.0000035301.49549.88
 - Strobl, C., Boulesteix, A.-L., Zeileis, A., & Hothorn, T. (2007). Bias in random forest variable importance measures: Illustrations, sources and a solution. *BMC Bioinformatics, 8*, 25. https://doi.org/10.1186/1471-2105-8-25
 - Wilcoxon, F. (1945). Individual comparisons by ranking methods. *Biometrics Bulletin, 1*(6), 80–83. https://doi.org/10.2307/3001968 (Crossref hanya mencatat hlm. 80; akhir halaman perlu dicek)
+
+## 5. Penyesuaian dengan Gardey dkk. (`analysis/replikasi_gardey.ipynb`)
+
+Dibuat setelah hasil utama diketahui, jadi statusnya analisis tambahan.
+
+| Aspek | Gardey dkk. | Penyesuaian kami |
+|---|---|---|
+| Model per widget | Ya | Ya: pilih matkul, pilih jadwal |
+| Padanan widget | Select + text input; radio button set | Pilih matkul; pilih jadwal |
+| Fitur | Micro-measures widget | Hanya yang didefinisikan jurnal dan terekam di aplikasi |
+| Pembanding | LR, SVM, MLP | LR, SVM, MLP |
+| Under-sampling | Text input, link, select | Dengan dan tanpa, hanya data latih |
+| Validasi | Berulang | Berulang, acak dan per peserta |
+| Pembersihan | Lewat rekaman layar | Aturan kami: layar sentuh, kursor tidak terekam, outlier 3×IQR |
+| Label | Pakar, 1–4 | 8 − SEQ, 1–7 (tidak bisa disamakan) |
+
+**Tidak terekam:** Typing Speed, Typing Pace SD, Focus Time, Corrections, Input Switches, Interactions, Hover to First
+Selection. Typing Pace SD adalah metrik terpenting model text input (Gini 0,78).
+
+**Hasil (main15, Decision Tree, tanpa under-sampling):**
+
+| Widget | Validasi | MAE | Patokan terbaik | R² |
+|---|---|---|---|---|
+| Pilih matkul (n = 188) | Acak | 1,26 | 0,95 | -0,25 |
+| Pilih matkul | Per peserta | 1,36 | 0,95 | -0,42 |
+| Pilih jadwal (n = 161) | Acak | 1,68 | 1,55 | -0,20 |
+| Pilih jadwal | Per peserta | 1,76 | 1,57 | -0,31 |
+
+- R² negatif untuk semua model, widget, validasi, dan kedua set data; under-sampling tidak membantu Decision Tree.
+- H1 tetap tidak didukung, dan H6 tidak mengikuti jurnal: Decision Tree tidak mengungguli model lain.
+- Sebagian pola cocok dengan jurnal. Pilih jadwal: Dwell+Hover teratas (0,53 ± 0,22; jurnal 0,908) dan Misclicks 0
+  (jurnal 0). Pilih matkul: Options Display Time teratas (0,39 ± 0,17; jurnal 0,801). Karena R² negatif, ini hanya
+  deskriptif, bukan bukti untuk H2.
+- Median Dwell+Hover naik seiring effort pada pilih jadwal (gambar 10), tetapi tidak pada pilih matkul.
+- H2 proposal menyebut Selections dominan. Di jurnal itu hanya untuk datepicker; pada radio button set Selections 0,037.
 
 Catatan proposal: klaim bahwa Kumar & Chand memakai EFA dan CFA pada sampel yang sama **belum terbukti** dari abstrak
 (yang disebut hanya CFA). Cek teks lengkap sebelum ditulis di paper.

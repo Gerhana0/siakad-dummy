@@ -30,6 +30,7 @@ Jalankan ulang: `python3 analysis/process.py` (butuh pandas, scipy, scikit-learn
 | `results_models.csv` | MAE dan R² (GroupKFold 5 lipatan per peserta, 5 ulangan) |
 | `results_tests.csv` | Uji H3, H4 (Wilcoxon atas rata-rata per peserta), H5 (Spearman) |
 | `results_summary.csv` | Ringkasan H1–H6, dibuat `analysis/hasil_penelitian.ipynb` |
+| `results_replikasi_gardey.csv` | Replikasi metode Gardey dkk., dibuat `analysis/replikasi_gardey.ipynb` |
 | `results_gini.csv` | Gini importance Decision Tree per jenis widget |
 
 Alasan di log: `researcher` (anggota tim), `no_round2`, `war_not_simultaneous`, `late_login`.
