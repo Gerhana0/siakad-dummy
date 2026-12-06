@@ -1,0 +1,97 @@
+widget,validasi,undersampling,model,n,MAE,nMAE,R2,set
+Pilih matkul,acak,False,Tebak rata-rata,324,1.2684,0.2114,-0.007,gabungan25
+Pilih matkul,acak,False,Tebak median,324,1.1883,0.198,-0.0775,gabungan25
+Pilih matkul,acak,False,Decision Tree,324,1.3263,0.2211,-0.1543,gabungan25
+Pilih matkul,acak,False,Linear Regression,324,1.2677,0.2113,-0.029,gabungan25
+Pilih matkul,acak,False,SVM,324,1.2175,0.2029,-0.0954,gabungan25
+Pilih matkul,acak,False,MLP,324,1.3029,0.2172,-0.1343,gabungan25
+Pilih matkul,acak,True,Tebak rata-rata,324,1.3231,0.2205,-0.0476,gabungan25
+Pilih matkul,acak,True,Tebak median,324,1.3042,0.2174,-0.1343,gabungan25
+Pilih matkul,acak,True,Decision Tree,324,1.4054,0.2342,-0.245,gabungan25
+Pilih matkul,acak,True,Linear Regression,324,1.3265,0.2211,-0.0717,gabungan25
+Pilih matkul,acak,True,SVM,324,1.2879,0.2147,-0.0598,gabungan25
+Pilih matkul,acak,True,MLP,324,1.3396,0.2233,-0.1422,gabungan25
+Pilih matkul,per peserta,False,Tebak rata-rata,324,1.2887,0.2148,-0.0381,gabungan25
+Pilih matkul,per peserta,False,Tebak median,324,1.1883,0.198,-0.0775,gabungan25
+Pilih matkul,per peserta,False,Decision Tree,324,1.3801,0.23,-0.2579,gabungan25
+Pilih matkul,per peserta,False,Linear Regression,324,1.3052,0.2175,-0.078,gabungan25
+Pilih matkul,per peserta,False,SVM,324,1.3047,0.2174,-0.2008,gabungan25
+Pilih matkul,per peserta,False,MLP,324,1.3702,0.2284,-0.2182,gabungan25
+Pilih matkul,per peserta,True,Tebak rata-rata,324,1.3271,0.2212,-0.0548,gabungan25
+Pilih matkul,per peserta,True,Tebak median,324,1.3605,0.2267,-0.2057,gabungan25
+Pilih matkul,per peserta,True,Decision Tree,324,1.4376,0.2396,-0.3037,gabungan25
+Pilih matkul,per peserta,True,Linear Regression,324,1.3475,0.2246,-0.101,gabungan25
+Pilih matkul,per peserta,True,SVM,324,1.3434,0.2239,-0.1411,gabungan25
+Pilih matkul,per peserta,True,MLP,324,1.3766,0.2294,-0.187,gabungan25
+Pilih jadwal,acak,False,Tebak rata-rata,284,1.4234,0.2372,-0.0103,gabungan25
+Pilih jadwal,acak,False,Tebak median,284,1.3944,0.2324,-0.002,gabungan25
+Pilih jadwal,acak,False,Decision Tree,284,1.5254,0.2542,-0.131,gabungan25
+Pilih jadwal,acak,False,Linear Regression,284,1.4121,0.2354,0.0239,gabungan25
+Pilih jadwal,acak,False,SVM,284,1.4569,0.2428,-0.0333,gabungan25
+Pilih jadwal,acak,False,MLP,284,1.4473,0.2412,-0.0457,gabungan25
+Pilih jadwal,acak,True,Tebak rata-rata,284,1.4337,0.2389,-0.008,gabungan25
+Pilih jadwal,acak,True,Tebak median,284,1.3944,0.2324,-0.002,gabungan25
+Pilih jadwal,acak,True,Decision Tree,284,1.533,0.2555,-0.1391,gabungan25
+Pilih jadwal,acak,True,Linear Regression,284,1.4117,0.2353,0.0243,gabungan25
+Pilih jadwal,acak,True,SVM,284,1.4493,0.2416,-0.0219,gabungan25
+Pilih jadwal,acak,True,MLP,284,1.4537,0.2423,-0.0469,gabungan25
+Pilih jadwal,per peserta,False,Tebak rata-rata,284,1.4294,0.2382,-0.0205,gabungan25
+Pilih jadwal,per peserta,False,Tebak median,284,1.3944,0.2324,-0.002,gabungan25
+Pilih jadwal,per peserta,False,Decision Tree,284,1.5666,0.2611,-0.1992,gabungan25
+Pilih jadwal,per peserta,False,Linear Regression,284,1.4344,0.2391,-0.0134,gabungan25
+Pilih jadwal,per peserta,False,SVM,284,1.478,0.2463,-0.0661,gabungan25
+Pilih jadwal,per peserta,False,MLP,284,1.4802,0.2467,-0.093,gabungan25
+Pilih jadwal,per peserta,True,Tebak rata-rata,284,1.4366,0.2394,-0.0102,gabungan25
+Pilih jadwal,per peserta,True,Tebak median,284,1.3944,0.2324,-0.002,gabungan25
+Pilih jadwal,per peserta,True,Decision Tree,284,1.5561,0.2593,-0.1886,gabungan25
+Pilih jadwal,per peserta,True,Linear Regression,284,1.4282,0.238,-0.0015,gabungan25
+Pilih jadwal,per peserta,True,SVM,284,1.4675,0.2446,-0.0488,gabungan25
+Pilih jadwal,per peserta,True,MLP,284,1.4848,0.2475,-0.0911,gabungan25
+Pilih matkul,acak,False,Tebak rata-rata,495,1.4962,0.2494,-0.0037,gabungan39
+Pilih matkul,acak,False,Tebak median,495,1.3818,0.2303,-0.11,gabungan39
+Pilih matkul,acak,False,Decision Tree,495,1.5783,0.263,-0.1786,gabungan39
+Pilih matkul,acak,False,Linear Regression,495,1.5104,0.2517,-0.0252,gabungan39
+Pilih matkul,acak,False,SVM,495,1.4162,0.236,-0.1298,gabungan39
+Pilih matkul,acak,False,MLP,495,1.5326,0.2554,-0.081,gabungan39
+Pilih matkul,acak,True,Tebak rata-rata,495,1.5688,0.2615,-0.0466,gabungan39
+Pilih matkul,acak,True,Tebak median,495,1.5049,0.2508,-0.0834,gabungan39
+Pilih matkul,acak,True,Decision Tree,495,1.6723,0.2787,-0.2259,gabungan39
+Pilih matkul,acak,True,Linear Regression,495,1.5928,0.2655,-0.0737,gabungan39
+Pilih matkul,acak,True,SVM,495,1.5023,0.2504,-0.0472,gabungan39
+Pilih matkul,acak,True,MLP,495,1.6381,0.273,-0.1391,gabungan39
+Pilih matkul,per peserta,False,Tebak rata-rata,495,1.5227,0.2538,-0.0378,gabungan39
+Pilih matkul,per peserta,False,Tebak median,495,1.3818,0.2303,-0.11,gabungan39
+Pilih matkul,per peserta,False,Decision Tree,495,1.6411,0.2735,-0.2515,gabungan39
+Pilih matkul,per peserta,False,Linear Regression,495,1.5454,0.2576,-0.0654,gabungan39
+Pilih matkul,per peserta,False,SVM,495,1.4807,0.2468,-0.1886,gabungan39
+Pilih matkul,per peserta,False,MLP,495,1.5949,0.2658,-0.1676,gabungan39
+Pilih matkul,per peserta,True,Tebak rata-rata,495,1.5933,0.2656,-0.0717,gabungan39
+Pilih matkul,per peserta,True,Tebak median,495,1.5629,0.2605,-0.1634,gabungan39
+Pilih matkul,per peserta,True,Decision Tree,495,1.7346,0.2891,-0.3017,gabungan39
+Pilih matkul,per peserta,True,Linear Regression,495,1.6198,0.27,-0.102,gabungan39
+Pilih matkul,per peserta,True,SVM,495,1.57,0.2617,-0.1267,gabungan39
+Pilih matkul,per peserta,True,MLP,495,1.6953,0.2825,-0.2222,gabungan39
+Pilih jadwal,acak,False,Tebak rata-rata,432,1.5931,0.2655,-0.0052,gabungan39
+Pilih jadwal,acak,False,Tebak median,432,1.5914,0.2652,-0.0181,gabungan39
+Pilih jadwal,acak,False,Decision Tree,432,1.7039,0.284,-0.1358,gabungan39
+Pilih jadwal,acak,False,Linear Regression,432,1.6051,0.2675,-0.0097,gabungan39
+Pilih jadwal,acak,False,SVM,432,1.6258,0.271,-0.1212,gabungan39
+Pilih jadwal,acak,False,MLP,432,1.6426,0.2738,-0.0672,gabungan39
+Pilih jadwal,acak,True,Tebak rata-rata,432,1.6731,0.2788,-0.0225,gabungan39
+Pilih jadwal,acak,True,Tebak median,432,1.581,0.2635,-0.0001,gabungan39
+Pilih jadwal,acak,True,Decision Tree,432,1.744,0.2907,-0.1645,gabungan39
+Pilih jadwal,acak,True,Linear Regression,432,1.6557,0.276,-0.0275,gabungan39
+Pilih jadwal,acak,True,SVM,432,1.6292,0.2715,-0.0199,gabungan39
+Pilih jadwal,acak,True,MLP,432,1.6905,0.2818,-0.1032,gabungan39
+Pilih jadwal,per peserta,False,Tebak rata-rata,432,1.6256,0.2709,-0.0328,gabungan39
+Pilih jadwal,per peserta,False,Tebak median,432,1.7,0.2833,-0.1837,gabungan39
+Pilih jadwal,per peserta,False,Decision Tree,432,1.7497,0.2916,-0.1941,gabungan39
+Pilih jadwal,per peserta,False,Linear Regression,432,1.6273,0.2712,-0.0327,gabungan39
+Pilih jadwal,per peserta,False,SVM,432,1.6927,0.2821,-0.174,gabungan39
+Pilih jadwal,per peserta,False,MLP,432,1.6799,0.28,-0.115,gabungan39
+Pilih jadwal,per peserta,True,Tebak rata-rata,432,1.6785,0.2798,-0.0347,gabungan39
+Pilih jadwal,per peserta,True,Tebak median,432,1.581,0.2635,-0.0001,gabungan39
+Pilih jadwal,per peserta,True,Decision Tree,432,1.7684,0.2947,-0.2027,gabungan39
+Pilih jadwal,per peserta,True,Linear Regression,432,1.6621,0.277,-0.038,gabungan39
+Pilih jadwal,per peserta,True,SVM,432,1.6549,0.2758,-0.0534,gabungan39
+Pilih jadwal,per peserta,True,MLP,432,1.719,0.2865,-0.1415,gabungan39

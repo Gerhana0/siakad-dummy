@@ -1,0 +1,15 @@
+set,hipotesis,hasil,bukti
+gabungan39,Eksploratori,-,DT within-person R² -0.10; R² tertinggi 0.00 (Linear Regression)
+gabungan39,H1,Tidak didukung,"DT MAE 1.67, R² -0.20; patokan terbaik MAE 1.55"
+gabungan39,H3,Didukung,"selisih SEQ -0.43, p 0.004, p Holm 0.018, r -0.55"
+gabungan39,H4,Tidak didukung,SEQ +0.13 (p 0.57); Dwell+Hover -1819 ms; Selections -0.29
+gabungan39,H5,Didukung,"Gabungan dua ronde: ρ 0.44 [0.17, 0.66]; Ronde 1: ρ 0.32 [-0.04, 0.60]; Ronde 2: ρ 0.53 [0.21, 0.76]; Rata-rata per peserta: ρ 0.56 [0.28, 0.77]"
+gabungan39,H6,Tidak bermakna,"MAE: DT 1.67, LR 1.60, RF 1.65; R² semua model <= 0: True"
+gabungan25,Eksploratori,-,DT within-person R² -0.07; R² tertinggi 0.04 (Linear Regression)
+gabungan25,H1,Tidak didukung,"DT MAE 1.45, R² -0.12; patokan terbaik MAE 1.41"
+gabungan25,H2 Pilih jadwal,Tidak bisa disimpulkan,"3 teratas: total_ms, dwell_hover_ms, mouse_trace_len; R² uji -0.23"
+gabungan25,H2 Pilih matkul,Tidak bisa disimpulkan,"3 teratas: total_ms, options_display_ms, dwell_hover_ms; R² uji -0.27"
+gabungan25,H3,Didukung,"selisih SEQ -0.69, p 0.001, p Holm 0.003, r -0.73"
+gabungan25,H4,Tidak didukung,SEQ +0.04 (p 0.98); Dwell+Hover -2420 ms; Selections -0.25
+gabungan25,H5,Tidak didukung,"Gabungan dua ronde: ρ 0.35 [-0.00, 0.65]; Ronde 1: ρ 0.16 [-0.30, 0.56]; Ronde 2: ρ 0.52 [0.09, 0.81]; Rata-rata per peserta: ρ 0.45 [0.04, 0.74]"
+gabungan25,H6,Tidak bermakna,"MAE: DT 1.45, LR 1.39, RF 1.46; R² semua model <= 0: True"

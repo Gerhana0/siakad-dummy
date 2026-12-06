@@ -79,7 +79,7 @@ Perbedaan validasi **bukan** penjelasannya: replikasi dengan validasi acak juga 
 - Strobl, C., Boulesteix, A.-L., Zeileis, A., & Hothorn, T. (2007). Bias in random forest variable importance measures: Illustrations, sources and a solution. *BMC Bioinformatics, 8*, 25. https://doi.org/10.1186/1471-2105-8-25
 - Wilcoxon, F. (1945). Individual comparisons by ranking methods. *Biometrics Bulletin, 1*(6), 80–83. https://doi.org/10.2307/3001968 (Crossref hanya mencatat hlm. 80; akhir halaman perlu dicek)
 
-## 5. Penyesuaian dengan Gardey dkk. (`analysis/replikasi_gardey.ipynb`)
+## 5. Penyesuaian dengan Gardey dkk. (`analysis/05_replikasi_gardey.ipynb`)
 
 Dibuat setelah hasil utama diketahui, jadi statusnya analisis tambahan.
 

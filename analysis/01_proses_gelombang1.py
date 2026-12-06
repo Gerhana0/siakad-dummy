@@ -1,6 +1,6 @@
-"""Bersihkan docs/data/raw/raw.csv -> docs/data/processed/. File raw hanya dibaca.
+"""Bersihkan docs/data/raw/raw_gelombang1.csv -> docs/data/processed/gelombang1/. File raw hanya dibaca.
 
-Jalankan: python3 analysis/process.py   (butuh pandas, scipy, scikit-learn)
+Jalankan: python3 analysis/01_proses_gelombang1.py   (butuh pandas, scipy, scikit-learn)
 
 Aturan pemilihan peserta hanya memakai prosedur (kelengkapan dan waktu), tidak pernah memakai
 SEQ, SUS, atau hasil model. Aturan ini ditetapkan SETELAH data terkumpul (post hoc).
@@ -21,7 +21,7 @@ from sklearn.svm import SVR
 from sklearn.tree import DecisionTreeRegressor
 
 DATA = Path(__file__).resolve().parent.parent / "docs" / "data"
-RAW, OUT = DATA / "raw" / "raw.csv", DATA / "processed"
+RAW, OUT = DATA / "raw" / "raw_gelombang1.csv", DATA / "processed" / "gelombang1"
 OUT.mkdir(parents=True, exist_ok=True)
 
 RESEARCHERS = {"L0124012", "L0124013", "L0124016"}  # anggota tim (proposal)
@@ -74,7 +74,7 @@ p["in_main15"] = p["reasons"].map(len) == 0
 # ---------- 3. Anonimkan ----------
 order = p.reset_index().sort_values(["in_main15", "in_29", "pid"], ascending=[False, False, True])["pid"]
 code = {pid: f"P{i:02d}" for i, pid in enumerate(order, 1)}
-pd.DataFrame({"code": code.values(), "original_pid": code.keys()}).to_csv(RAW.parent / "pid_map.csv", index=False)
+pd.DataFrame({"code": code.values(), "original_pid": code.keys()}).to_csv(RAW.parent / "pid_map_gelombang1.csv", index=False)
 
 
 def anon(df):

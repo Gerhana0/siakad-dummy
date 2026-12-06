@@ -1,0 +1,8 @@
+model,MAE,MAE_sd,R2,R2_sd
+Tebak rata-rata,1.4069,0.0075,-0.0196,0.009
+"Decision Tree, semua fitur",1.449,0.0378,-0.1243,0.0477
+"Decision Tree, 3 fitur terbaik",1.3903,0.0121,-0.0205,0.0159
+"Decision Tree, 5 fitur terbaik",1.3936,0.0154,-0.0537,0.0197
+"Linear Regression, 3 fitur terbaik",1.3778,0.0102,-0.0129,0.0164
+Lasso (seleksi otomatis),1.3848,0.0092,-0.0091,0.014
+"Decision Tree, tanpa micro-measures (widget + kondisi)",1.3705,0.0081,0.0077,0.0113
