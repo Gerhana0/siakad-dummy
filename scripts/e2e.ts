@@ -69,9 +69,14 @@ const assert = (c: boolean, m: string) => { console.log(c ? "PASS" : "FAIL", m);
   assert(i1.ok && i2.ok, "interaksi course_picker dan class_picker tersimpan");
   const bad = await post("/api/interaction", { pid: winner, round: 1, widgetType: "lain", seq: 4 });
   assert(!bad.ok, "widgetType tidak dikenal ditolak");
+  // 7b) kiriman SEQ ganda untuk interaksi yang sama (klik beruntun / retry) hanya tersimpan sekali
+  const dup = { pid: winner, round: 1, widgetType: "course_picker", courseCode: TARGETS[1][1], seq: 3, totalMs: 5000, clientId: "e2e-dup-1" };
+  const dups = await Promise.all([1, 2, 3].map((n) => post("/api/interaction", { ...dup, seq: n + 2 })));
+  assert(dups.every((r) => r.ok), "kiriman ganda dengan clientId sama tetap dijawab ok");
   const csv = await (await fetch(`${B}/api/admin/export?token=${TOKEN}`)).text();
   const lines = csv.split("\n");
-  assert(lines.length === 3 && lines[0].includes("condition") && lines[0].includes("widget_type") && lines[0].includes("wrong_pick") && csv.includes(",100"), "CSV berisi 2 baris data + condition, widget_type, wrong_pick, sus_score");
+  assert(lines.length === 4 && lines[0].includes("condition") && lines[0].includes("widget_type") && lines[0].includes("wrong_pick") && csv.includes(",100"), "CSV berisi 3 baris data (kiriman ganda jadi 1) + condition, widget_type, wrong_pick, sus_score");
+  assert(csv.split("e2e-dup-1").length === 2, "clientId e2e-dup-1 muncul tepat sekali di CSV");
   const unauth = await fetch(`${B}/api/admin/export?token=salah`);
   assert(unauth.status === 401, "admin menolak token salah");
 

@@ -766,10 +766,14 @@ textarea.field {
   font-weight: 600;
   cursor: pointer;
 }
-.scale-btn:hover {
+.scale-btn:hover:not(:disabled) {
   border-color: var(--primary);
   background: var(--primary-soft);
   color: var(--primary);
+}
+.scale-btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
 }
 .scale-ends {
   display: flex;

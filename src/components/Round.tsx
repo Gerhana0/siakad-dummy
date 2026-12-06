@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CONDITION, Cls, Course, TARGETS, courseSks, findCourse, getCatalog, isA } from "@/lib/catalog";
 import { postJson } from "@/lib/api";
 import CoursePicker, { CoursePick } from "./CoursePicker";
@@ -14,7 +14,12 @@ type Props = {
   onDone: () => void;
 };
 
-type Pending = { kind: "course"; pick: CoursePick } | { kind: "class"; pick: ClassPick };
+// `iid` = ID unik interaksi. Server menolak ID yang sama, jadi kiriman ulang tidak menggandakan baris.
+type Pending = { iid: string } & ({ kind: "course"; pick: CoursePick } | { kind: "class"; pick: ClassPick });
+
+// crypto.randomUUID hanya ada di konteks aman (HTTPS/localhost); sesi lab bisa lewat http://IP-lokal.
+const newId = () =>
+  globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
 const TABS = [
   { icon: "book", label: "Mata Kuliah" },
@@ -36,6 +41,8 @@ export default function Round({ pid, round, initialReserved, onDone }: Props) {
   const [course, setCourse] = useState<Course | null>(null);
   const [pending, setPending] = useState<Pending | null>(null);
   const [saveErr, setSaveErr] = useState(false);
+  const [sending, setSending] = useState(false);
+  const sendingRef = useRef(false); // penjaga sinkron: state belum berubah saat klik kedua datang
   const [n1, setN1] = useState(0); // kunci reset widget 1 (tracker baru tiap interaksi)
   const [n2, setN2] = useState(0); // kunci reset widget 2
 
@@ -84,18 +91,29 @@ export default function Round({ pid, round, initialReserved, onDone }: Props) {
 
   const onPickCourse = (p: CoursePick) => {
     setCourse(p.course);
-    setPending({ kind: "course", pick: p });
+    setPending({ iid: newId(), kind: "course", pick: p });
     setN2((x) => x + 1);
   };
 
   const onPickClass = (p: ClassPick) => {
     setReserved((r) => [...r, p.cls.key]);
-    setPending({ kind: "class", pick: p });
+    setPending({ iid: newId(), kind: "class", pick: p });
   };
 
   const submitSeq = async (seq: number) => {
-    if (!pending) return;
-    const base = { pid, round, widget: "siakad", seq };
+    if (!pending || sendingRef.current) return;
+    sendingRef.current = true;
+    setSending(true);
+    try {
+      await sendSeq(pending, seq);
+    } finally {
+      sendingRef.current = false;
+      setSending(false);
+    }
+  };
+
+  const sendSeq = async (pending: Pending, seq: number) => {
+    const base = { pid, round, widget: "siakad", seq, clientId: pending.iid };
     let body: Record<string, unknown>;
     if (pending.kind === "course") {
       const p = pending.pick;
@@ -269,7 +287,7 @@ export default function Round({ pid, round, initialReserved, onDone }: Props) {
 
       {pending && (
         <>
-          <SeqModal step={seqStep} onSubmit={submitSeq} />
+          <SeqModal step={seqStep} busy={sending} onSubmit={submitSeq} />
           {saveErr && (
             <p role="alert" className="toast-err">
               Jawaban belum tersimpan (koneksi ke server bermasalah). Pilih angka lagi untuk mengirim ulang.
